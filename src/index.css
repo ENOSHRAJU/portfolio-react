@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  /* Light Theme Colors from Legacy */
+  --color-primary: #0e2431;
+  --color-secondary: #6a59d1;
+  --color-accent: #614fd0;
+  --color-dark: #0e1b31;
+  --color-light: #fefefe;
+  --color-card-bg: #fff;
+  --color-gray-light: #f8f9fa;
+  --color-gray-border: #e9ecef;
+  --color-text-secondary: #777;
+  --font-sans: 'Poppins', sans-serif;
+}
+
+/* Custom Utilities / Layers if needed */
+@layer utilities {
+  .text-shadow {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-light text-primary transition-colors duration-300;
+}
+
+body.dark,
+html.dark body {
+  @apply bg-dark text-white;
+}
+
+@keyframes morph {
+  0% {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  }
+
+  50% {
+    border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+  }
+
+  100% {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  }
+}
